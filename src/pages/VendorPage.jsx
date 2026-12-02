@@ -1,29 +1,34 @@
-import { useParams } from 'react-router';
-import { useVendors } from '../hooks/useVendors';
-import MenuList from '../components/MenuList';
-import { Loading, ErrorMessage } from '../components/Status';
+import { Link, useParams } from 'react-router'
+import { useVendors } from '../hooks/useVendors.js'
+import MenuList from '../components/MenuList.jsx'
+import { Loading, ErrorMessage } from '../components/Status.jsx'
 
-export function VendorPage() {
-  const { id } = useParams();
-  const { vendors, loading, error, reload } = useVendors();
+// The :id part of /vendor/:id arrives through useParams().
+function VendorPage() {
+  const { id } = useParams()
+  const { vendors, loading, error, reload } = useVendors()
 
-  if (loading) return <Loading />;
-  if (error) return <ErrorMessage message={error} onRetry={reload} />;
+  if (loading) return <Loading />
+  if (error) return <ErrorMessage message={error} onRetry={reload} />
 
-  const vendor = vendors.find((v) => String(v.id) === String(id));
-
+  const vendor = vendors.find((v) => v.id === id)
   if (!vendor) {
-    return <h2>Vendor not found</h2>;
+    return (
+      <section>
+        <h2 className="section-title">Vendor not found</h2>
+        <p className="muted">There is no vendor called “{id}”. <Link to="/">Back to vendors</Link></p>
+      </section>
+    )
   }
 
   return (
-    <div>
-      <h2>{vendor.name}</h2>
-      <p style={{ marginBottom: '1.5rem', color: '#666' }}>
-        {vendor.description}
-      </p>
-      <h3>Menu</h3>
+    <section>
+      <p><Link to="/">← All vendors</Link></p>
+      <h2 className="section-title">{vendor.name}</h2>
+      <p className="muted">{vendor.location} · {vendor.openHours}</p>
       <MenuList items={vendor.menu} />
-    </div>
-  );
+    </section>
+  )
 }
+
+export default VendorPage

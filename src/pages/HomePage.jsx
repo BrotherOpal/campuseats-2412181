@@ -1,37 +1,23 @@
-import React from 'react';
-import { useNavigate } from 'react-router';
-import { useVendors } from '../hooks/useVendors';
-import VendorCard from '../components/VendorCard';
-import { Loading, ErrorMessage } from '../components/Status';
+import { useVendors } from '../hooks/useVendors.js'
+import VendorCard from '../components/VendorCard.jsx'
+import { Loading, ErrorMessage } from '../components/Status.jsx'
 
-export function HomePage() {
-  const { vendors, loading, error, reload } = useVendors();
-  const navigate = useNavigate();
+function HomePage() {
+  const { vendors, loading, error, reload } = useVendors()
 
-  if (loading) return <Loading />;
-  if (error) return <ErrorMessage message={error} onRetry={reload} />;
+  if (loading) return <Loading />
+  if (error) return <ErrorMessage message={error} onRetry={reload} />
 
   return (
-    <div>
-      <h2>Vendors</h2>
-      <div
-        className="vendor-grid"
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-          gap: '1rem',
-          marginBottom: '2rem'
-        }}
-      >
+    <section>
+      <h2 className="section-title">Choose a vendor</h2>
+      <div className="vendor-grid">
         {vendors.map((vendor) => (
-          <VendorCard
-            key={vendor.id}
-            vendor={vendor}
-            isSelected={false}
-            onSelect={(id) => navigate(`/vendor/${id}`)}
-          />
+          <VendorCard key={vendor.id} vendor={vendor} />
         ))}
       </div>
-    </div>
-  );
+    </section>
+  )
 }
+
+export default HomePage
