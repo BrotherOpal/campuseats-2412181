@@ -26,3 +26,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Help me create the necessary codes for custom hooks (useLocalStorage, useVendors, useCart), how to use React Router across the pages, and how to use category filtering because my matric number end with number 1.
 - What I kept, changed or rejected, and why: I learn the code AI give me and implement them. There is a code AI tell me how me to delete because its wrong, but i maintain that specific code because the website is broken without it.
 - One thing the AI got wrong and how I fixed it: Ai try to help me with the code without seeing other pages, which is problematic and i change the code to match it with other pages.
+
+## Week 5
+- Tool(s): Gemini
+- What I asked for: Walk through all files to check what should i add because i use the starter file rather than week 4 code, somethings need to change like when refresh it stay at the exact screen, this is for filter category, when refresh it go to all filter rather than chosen filter before refresh.
+- What I kept, changed or rejected, and why: keep the way to make it stay the same screen after refresh.
+- One thing the AI got wrong and how I fixed it: It assume the category filter is inside other page file like useLocalStorage.js and VendorPage.jsx, the correct one is actually MenuList.jsx.
