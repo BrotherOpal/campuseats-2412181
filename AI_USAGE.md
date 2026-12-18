@@ -32,3 +32,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Walk through all files to check what should i add because i use the starter file rather than week 4 code, somethings need to change like when refresh it stay at the exact screen, this is for filter category, when refresh it go to all filter rather than chosen filter before refresh.
 - What I kept, changed or rejected, and why: keep the way to make it stay the same screen after refresh.
 - One thing the AI got wrong and how I fixed it: It assume the category filter is inside other page file like useLocalStorage.js and VendorPage.jsx, the correct one is actually MenuList.jsx.
+
+## Week 6
+- Tools used: Gemini
+- What I asked: Stp by step how to move the campuseats app from local files to Cloud FIrestore, fix permission probmen and how to create index. And how to do my personal filtering feature.
+- What I kept, changed or rejected, and why: Keep firebase.js and CategoryFilter because they already worked, updated the order and menu services for live Firestore data. Then, I rejected a duplicate filter bar with mismatched labels (Noodles vs Noodle) and the bar also not fully work until Gemini help me fix it..
+- One thing the AI got wrong and how I fixed it: Gemini add secondary filter bar, the new one is bad and not functional and the second bar is from week 5. I removed the redundant bar and connected my existing CategoryFilter to useVendor.
