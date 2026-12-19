@@ -34,3 +34,34 @@ const q =
   category && category !== 'All'
     ? query(menuRef, where('category', '==', category))
     : menuRef
+
+
+## Week 7
+
+1. Copy one rule from your firestore.rules (the order or the 
+menu rule) and explain it line by line: who is allowed, and which 
+condition stops everyone else.
+
+= One of the rules is:
+```javascript
+allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+
+An admin can write any menu items. Non-admin must be authenticated and match the store OwnerUid, the account that have their Id in OwnerUid's store is Vendor account. Unautorised account like student account or vendor account that dont have ownership of a store is blocked from editing the menu like prices and category.
+
+
+2. For users, vendors, menu and orders: who can read and who 
+can write each one, according to your rules?
+
+=
+| **Collection** | **Who can Read** | **Who can Write** |
+|---|---|---|
+| `users/{uid}` | Self or admin | Create: self (`role == 'student'`), Update: admin, or self keeping `role`, Delete: admin |
+| `vendors/{vendorId}` | Approved shops, owner, or admin | Create: admin, or self (`approved == false`), Update: admin, or owner keeping `approved`/`ownerUid`, Delete: admin |
+| `vendors/{vendorId}/menu/{itemId}` | Anyone | Vendor owner or admin |
+| `orders/{orderId}` | Student owner, vendor owner, or admin | Create: student (`Received`, matching `vendorOwnerUid`), Update: vendor (`status` only) or student (`pickupTime` while `Received`,; Delete: admin or student while `Received` |
+
+
+3. Why is hiding the vendor buttons in React not enough to stop a 
+student changing a menu price? What actually stops it?
+
+= Hiding vendor buttons only changes what the UI displays, so it does not prevent a student from sending a Firestore write request directly. A student could still try changing a menu price through another part of the app or a custom request. The Firestore Security Rules stop unauthorized writes on the server, even if the interface is bypassed. They allow writes to `vendors/{vendorId}/menu/{itemId}` only for the vendor owner or an admin.

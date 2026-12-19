@@ -35,6 +35,12 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 
 ## Week 6
 - Tools used: Gemini
-- What I asked: Stp by step how to move the campuseats app from local files to Cloud FIrestore, fix permission probmen and how to create index. And how to do my personal filtering feature.
+- What I asked: Step by step how to move the campuseats app from local files to Cloud FIrestore, fix permission probmen and how to create index. And how to do my personal filtering feature.
 - What I kept, changed or rejected, and why: Keep firebase.js and CategoryFilter because they already worked, updated the order and menu services for live Firestore data. Then, I rejected a duplicate filter bar with mismatched labels (Noodles vs Noodle) and the bar also not fully work until Gemini help me fix it..
 - One thing the AI got wrong and how I fixed it: Gemini add secondary filter bar, the new one is bad and not functional and the second bar is from week 5. I removed the redundant bar and connected my existing CategoryFilter to useVendor.
+
+## Week 7
+- Tools used: Gemini
+- **What I asked:** How to make roles, vendor dashboard and FIrestore security rules for CampusEats, and how to test PERMISSION_DENIED as a student account. I then take screenshot of that and put it into docs/m2/. I also about REFLECTION.md, it check if my answer is right or not.
+- W**hat I kept, changed or rejected, and why:** Keep my existing Week 6 category filter feature untouched. I then put the required M2 screenshots into docs/m2/. I then formatted Question 2 as a clear Markdown table to make it look better to read.
+- **One thing the AI got wrong and how I fixed it:** Gemini actually suggest me to use the same screenshot for fig-2-2-playground-denied.png and fig-3-2-feature-rule.png. I rejected it and ran a separate PATCH request which only target category while using student account. This is to make sure everything required is in the file docs/m2/
