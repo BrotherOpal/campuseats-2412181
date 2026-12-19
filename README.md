@@ -1,3 +1,5 @@
+(https://campuseats-2412181.web.app)
+
 Base: switched to the Week 4 starter on 9 Nov 2026 (my own Week 1–4 code is at tag
 react-done).
 
